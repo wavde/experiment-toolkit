@@ -1,8 +1,8 @@
 """Generate the hero chart shown in README.md.
 
 Two panels that tell the package's story:
-  (1) Sample size vs MDE — the classic power-calc curve every DS needs.
-  (2) mSPRT Type-I error under H0 over peeks — the always-valid story,
+  (1) Sample size vs MDE: the classic power-calc curve every DS needs.
+  (2) mSPRT Type-I error under H0 over peeks: the always-valid story,
       with the buggy variant overlaid to show why the fix mattered.
 
 Run:  python scripts/make_hero.py
@@ -77,7 +77,7 @@ def main() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     sample_size_curve(axes[0])
     msprt_type1(axes[1])
-    fig.suptitle("experiment-toolkit — power calcs and always-valid sequential tests",
+    fig.suptitle("experiment-toolkit: power calcs and always-valid sequential tests",
                  fontsize=12, y=1.02)
     fig.tight_layout()
     fig.savefig(OUT, dpi=140, bbox_inches="tight")

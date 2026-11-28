@@ -99,7 +99,7 @@ def summary(days, show_delay):
     fired = [d for d in days if d is not None]
     rate = len(fired) / len(days)
     if not show_delay or not fired:
-        return rate, "—"
+        return rate, "-"
     return rate, f"{np.median(np.array(fired) - START + 1):.0f}"
 
 

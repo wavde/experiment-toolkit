@@ -98,7 +98,7 @@ def alarm_summary(days, has_change):
     fired = [d for d in days if d is not None]
     rate = len(fired) / len(days)
     if not has_change or not fired:
-        return rate, "—"
+        return rate, "-"
     return rate, f"{np.median(np.array(fired) - START + 1):.0f}"
 
 

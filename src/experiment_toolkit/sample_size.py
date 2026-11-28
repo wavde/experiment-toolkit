@@ -29,7 +29,7 @@ def sample_size_for_mde(
 
     When ``rho`` (the correlation between the outcome and a pre-experiment
     covariate) is non-zero, the formula applies the CUPED variance reduction
-    factor ``(1 - rho^2)`` — see Deng, Xu, Kohavi, Walker (2013). At ``rho=0``
+    factor ``(1 - rho^2)`` (see Deng, Xu, Kohavi, Walker 2013). At ``rho=0``
     the result is the classical two-sample z-formula (backwards compatible).
     """
     if mde <= 0:

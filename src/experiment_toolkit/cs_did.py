@@ -1,8 +1,8 @@
 """
 Callaway & Sant'Anna (2021) staggered difference-in-differences.
 
-Robust to treatment-effect heterogeneity across adoption cohorts — unlike
-two-way fixed-effects DiD, which is biased when effects differ across
+The estimator is robust to treatment-effect heterogeneity across adoption
+cohorts. Two-way fixed-effects DiD is not: it is biased when effects differ across
 cohorts or over time (Goodman-Bacon 2021; de Chaisemartin & D'Haultfoeuille
 2020). Implementation uses a never-treated control group and the
 outcome-regression (unconditional) identifier:
@@ -69,11 +69,11 @@ def simulate_staggered_panel(
     """Simulate a staggered-adoption panel.
 
     Returns a dict of numpy arrays (all length ``n_units * n_periods``):
-    ``unit`` (int), ``period`` (int), ``y`` (float), ``cohort`` (int — the
+    ``unit`` (int), ``period`` (int), ``y`` (float),     ``cohort`` (int, the
     treatment period, ``0`` for never-treated).
 
     Default DGP has three cohorts treated at periods 6/10/14 with static
-    effects 1/3/5 — a textbook setting where TWFE is biased but CS is not.
+        effects 1/3/5. This is a textbook setting where TWFE is biased but CS is not.
     """
     if cohort_sizes is None:
         cohort_sizes = {6: 15, 10: 15, 14: 15}
@@ -213,7 +213,7 @@ def cs_staggered_att(
 
     point_gt = _cs_point_estimates(y_mat, cohort_per_unit, period_grid, cohorts)
     if not point_gt:
-        raise ValueError("No identifiable (g, t) cells — check cohort/period coding.")
+        raise ValueError("No identifiable (g, t) cells; check cohort/period coding.")
 
     rng = np.random.default_rng(seed)
     cell_keys = list(point_gt.keys())

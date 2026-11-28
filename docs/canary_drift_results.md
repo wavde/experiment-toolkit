@@ -21,11 +21,11 @@ The canary with control outputs only re-judges the same number of outputs per da
 
 | Scenario | Score monitor, both arms: alarm rate | Score monitor, both arms: median days after change | Agreement monitor, 500 labels per arm: alarm rate | Agreement monitor, 500 labels per arm: median days after change | Canary, 800 control outputs: alarm rate | Canary, 800 control outputs: median days after change | Canary, 400 outputs per arm: alarm rate | Canary, 400 outputs per arm: median days after change |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| No change | 0.025 | — | 0.036 | — | 0.018 | — | 0.028 | — |
+| No change | 0.025 | - | 0.036 | - | 0.018 | - | 0.028 | - |
 | Judge drifts on both arms (step) | 0.971 | 6 | 0.153 | 8 | 1.000 | 4 | 0.996 | 5 |
 | Judge drifts on treatment only (step) | 0.838 | 6 | 0.086 | 8 | 0.020 | 3 | 0.932 | 6 |
 | Judge drifts on treatment only (gradual) | 0.363 | 12 | 0.043 | 8 | 0.022 | 5 | 0.543 | 12 |
-| True quality falls, judge unchanged | 1.000 | — | 0.032 | — | 0.019 | — | 0.021 | — |
+| True quality falls, judge unchanged | 1.000 | - | 0.032 | - | 0.019 | - | 0.021 | - |
 
 ## 2. Canary size (500 replications per cell)
 

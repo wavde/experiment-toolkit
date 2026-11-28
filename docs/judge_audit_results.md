@@ -19,7 +19,7 @@ python scripts/judge_audit_mtbench.py
 
 GPT-4's win rate for the stronger model is above the experts' in 15 of 15 pairs, and the 95% CI excludes zero in 9. Mean bias is +0.117 in the 5 pairs where GPT-4 is a contestant and +0.057 in the other 10.
 
-| Pair (first = treatment) | Items | Human win rate | GPT-4 win rate | Bias (95% CI) | Judge–human correlation |
+| Pair (first = treatment) | Items | Human win rate | GPT-4 win rate | Bias (95% CI) | Judge-human correlation |
 |---|---:|---:|---:|---:|---:|
 | GPT-4 vs Claude-v1 | 117 | 0.586 | 0.654 | +0.068 (-0.022, +0.163) | 0.17 |
 | GPT-4 vs GPT-3.5 | 130 | 0.615 | 0.800 | +0.185 (+0.117, +0.252) | 0.24 |
@@ -75,10 +75,10 @@ Each replication draws 2,000 items with replacement from one pair's real (human,
 
 | Human labels per pair | GPT-4 judge only: coverage, range over pairs | Human labels only: coverage, range over pairs | PPI++ (judge + human labels): coverage, range over pairs | PPI++ SE / human-only SE, range (closed form) | Labels PPI++ saves, range |
 |---:|---:|---:|---:|---:|---:|
-| 100 | 0.000–0.443 | 0.926–0.964 | 0.921–0.957 | 0.838–0.989 (0.838–0.991) | 2%–30% |
-| 200 | 0.000–0.436 | 0.934–0.957 | 0.930–0.956 | 0.847–0.990 (0.848–0.992) | 2%–28% |
-| 400 | 0.000–0.422 | 0.928–0.960 | 0.930–0.956 | 0.866–0.992 (0.866–0.993) | 2%–25% |
+| 100 | 0.000-0.443 | 0.926-0.964 | 0.921-0.957 | 0.838-0.989 (0.838-0.991) | 2%-30% |
+| 200 | 0.000-0.436 | 0.934-0.957 | 0.930-0.956 | 0.847-0.990 (0.848-0.992) | 2%-28% |
+| 400 | 0.000-0.422 | 0.928-0.960 | 0.930-0.956 | 0.866-0.992 (0.866-0.993) | 2%-25% |
 
 ## 4. The real judge is less informative than loop 1's simulated judge
 
-Judge–human correlation across pairs: 0.14 to 0.56 (median 0.35). Loop 1's simulated judge (sensitivity = specificity = 0.85, quality rate 0.60) has correlation 0.69. With 200 labels out of 2,000 prompts, PPI++ saves 43% of the labels at loop 1's correlation and 11% at the median MT-Bench correlation (closed form).
+Judge-human correlation across pairs: 0.14 to 0.56 (median 0.35). Loop 1's simulated judge (sensitivity = specificity = 0.85, quality rate 0.60) has correlation 0.69. With 200 labels out of 2,000 prompts, PPI++ saves 43% of the labels at loop 1's correlation and 11% at the median MT-Bench correlation (closed form).

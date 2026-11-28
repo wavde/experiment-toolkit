@@ -140,7 +140,7 @@ def budget_tables():
     for r2 in R2_GRID:
         t, c = arms(EFFECT, r2)
         no_judge.append(labels_for_power(t, c, N_PER_ARM, ("x",) if r2 > 0 else ()))
-    lines.append("| no judge | — | " + " | ".join(f"{n:,}" for n in no_judge) + " |")
+    lines.append("| no judge | - | " + " | ".join(f"{n:,}" for n in no_judge) + " |")
     for acc in ACCURACIES:
         j = JudgeConfusion(acc, acc)
         row = []
@@ -175,8 +175,8 @@ def n_table():
         a = labels_for_power(t, c, n, ("s",))
         b = labels_for_power(t, c, n, ("s", "x"))
         fmt = _fmt
-        save = f"{1 - b / a:.0%}" if a and b else "—"
-        share = f"{a / n:.0%}" if a else "—"
+        save = f"{1 - b / a:.0%}" if a and b else "-"
+        share = f"{a / n:.0%}" if a else "-"
         lines.append(f"| {n:,} | {fmt(a)} | {fmt(b)} | {save} | {share} |")
     return lines
 

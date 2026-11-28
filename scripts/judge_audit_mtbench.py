@@ -81,7 +81,7 @@ def name(pair):
 def bias_table(pairs, rng, n_boot):
     lines = [
         "| Pair (first = treatment) | Items | Human win rate | GPT-4 win rate | Bias (95% CI) "
-        "| Judge–human correlation |",
+        "| Judge-human correlation |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     out = {}
@@ -149,10 +149,10 @@ def resample_tables(pairs, rng, reps):
                     + " | ".join(f"{np.mean([x.ships_first() for x in r[a]]):.3f}"
                                  for a in RESAMPLE_ANALYSES) + " |")
         sweep.append(
-            f"| {k} | " + " | ".join(f"{min(cov[a]):.3f}–{max(cov[a]):.3f}"
+            f"| {k} | " + " | ".join(f"            {min(cov[a]):.3f}-{max(cov[a]):.3f}"
                                      for a in RESAMPLE_ANALYSES)
-            + f" | {min(ratio):.3f}–{max(ratio):.3f} ({min(cf):.3f}–{max(cf):.3f}) "
-            f"| {100 * min(saved):.0f}%–{100 * max(saved):.0f}% |")
+                        + f" | {min(ratio):.3f}-{max(ratio):.3f} ({min(cf):.3f}-{max(cf):.3f}) "
+                        f"| {100 * min(saved):.0f}%-{100 * max(saved):.0f}% |")
     return detail, sweep, saved_main
 
 
@@ -297,7 +297,7 @@ def main() -> None:
         "",
         "## 4. The real judge is less informative than loop 1's simulated judge",
         "",
-        f"Judge–human correlation across pairs: {min(rhos):.2f} to {max(rhos):.2f} (median "
+        f"Judge-human correlation across pairs: {min(rhos):.2f} to {max(rhos):.2f} (median "
         f"{np.median(rhos):.2f}). Loop 1's simulated judge (sensitivity = specificity = "
         f"{LOOP1_JUDGE.sensitivity:.2f}, quality rate {LOOP1_P:.2f}) has correlation "
         f"{r1:.2f}. With {MAIN_LABELS} labels out of {N_UNITS:,} prompts, PPI++ saves "
