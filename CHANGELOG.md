@@ -116,8 +116,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `cs_did`: Callaway & Sant'Anna (2021) staggered difference-in-differences
   with never-treated controls and a unit cluster bootstrap for inference.
-  Includes `simulate_staggered_panel` for teaching / tests. Robust to
-  treatment-effect heterogeneity across cohorts — unlike TWFE.
+  Includes `simulate_staggered_panel` for teaching / tests. Unlike TWFE, it is
+  robust to treatment-effect heterogeneity across cohorts.
 - `sensitivity`: E-value (VanderWeele & Ding 2017) for risk-ratio / odds-ratio
   / standardised-mean-difference effects and Rosenbaum bounds for matched-pair
   Wilcoxon signed-rank tests (`rosenbaum_wilcoxon_bounds`,
@@ -144,7 +144,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Notes
 - Tested on Python 3.10, 3.11, 3.12.
-- mSPRT formula uses `V = 2σ²/n_per_arm` with shrinkage `τ²/(V+τ²)` — a corrected
-  variant of an earlier draft that had an off-by-2 in the prior scaling and
+- mSPRT formula uses `V = 2σ²/n_per_arm` with shrinkage `τ²/(V+τ²)`. This is a
+  corrected variant of an earlier draft that had an off-by-2 in the prior scaling and
   inflated Type-I error to ~17% at α=0.05. Empirical Type-I error of the
   shipped formula is ≤ α under H0; see `tests/test_toolkit.py::test_msprt_always_valid_type1_error`.

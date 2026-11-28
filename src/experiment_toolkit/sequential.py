@@ -96,7 +96,7 @@ def msprt_cuped_pvalue(
     supplied by the caller (to preserve the martingale structure when peeking
     repeatedly) or estimated once from the pooled data passed in this call.
     Under a/b randomization, estimating ``theta`` from the full pooled sample
-    is unbiased — but re-estimating it at *every* peek from an ever-growing
+    is unbiased, but re-estimating it at *every* peek from an ever-growing
     stream does violate the always-valid guarantee. Callers doing sequential
     peeking should estimate ``theta`` on a warm-up sample and then pass it in
     (frozen) on every subsequent peek.

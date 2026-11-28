@@ -1,4 +1,4 @@
-"""CUPED variance reduction — see Deng et al. (2013)."""
+"""CUPED variance reduction (see Deng et al. 2013)."""
 
 from __future__ import annotations
 

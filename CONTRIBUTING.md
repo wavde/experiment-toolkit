@@ -33,7 +33,7 @@ Both must pass. CI runs these on Python 3.10, 3.11, and 3.12.
 
 - New heavy dependencies (we stay lean on `numpy` + `scipy`)
 - Methods that reinvent things `scipy.stats` or `statsmodels` already do well
-- Scope expansion into ML / forecasting / dashboards — this package is scoped to **inference for online experiments**
+- Scope expansion into ML / forecasting / dashboards. This package is scoped to **inference for online experiments**
 
 ## Style
 

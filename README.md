@@ -196,7 +196,7 @@ Two biases are at work, and they need different fixes:
 What the simulation shows about the fixes:
 
 - **Splitting the log after the fact doesn't work.** The bandit allocated traffic using both halves, so the held-out half is biased (here downward) and the variant it picks is worse.
-- **Data the bandit never learned from does.** A 20% evaluation slice that the bandit serves but never updates on, and a 50k-per-arm confirmation A/B, are both unbiased with 94–96% coverage. The slice barely hurts the pick, but its SE is 2.3–2.8× the confirmation test's at a similar impression count, because most of its traffic went to variants that lost.
+- **Data the bandit never learned from does.** A 20% evaluation slice that the bandit serves but never updates on, and a 50k-per-arm confirmation A/B, are both unbiased with 94-96% coverage. The slice barely hurts the pick, but its SE is 2.3-2.8× the confirmation test's at a similar impression count, because most of its traffic went to variants that lost.
 
 Decision rule: let the bandit choose, but quote the lift only from impressions it didn't learn from. Run a short confirmation A/B when the number feeds a ship or forecast decision. If no extra time is available, reserve an evaluation slice from day one and log propensities with a floor, and treat it as a check on direction and rough size. Never report the leader's raw lift, and don't treat IPS on the same log as a fix for the winner's curse.
 
@@ -209,7 +209,7 @@ res = ope_lift(arms[slice_], clicks[slice_], propensity[slice_], target=leader, 
 res.estimate, res.ci()
 ```
 
-Where this breaks: with two to five variants the same-log overstatement is under 2 pp, so the extra machinery buys little. A thin propensity floor (≤1% of variant traffic) drops the slice's coverage to 0.91–0.93. Lifts are held constant over time; if generated creatives have a novelty effect that fades, no estimate from the test window measures the post-launch lift, and only a later confirmation test does.
+Where this breaks: with two to five variants the same-log overstatement is under 2 pp, so the extra machinery buys little. A thin propensity floor (≤1% of variant traffic) drops the slice's coverage to 0.91-0.93. Lifts are held constant over time; if generated creatives have a novelty effect that fades, no estimate from the test window measures the post-launch lift, and only a later confirmation test does.
 
 Write-up, with the decision rule: [Five classic data science case studies, re-read in 2026](https://github.com/wavde/wavde/blob/main/writing/classic-case-studies-reread-2026.md).
 
@@ -226,8 +226,8 @@ The data (about 1.4 MB) are downloaded on first run from a pinned revision, chec
 
 - GPT-4's win rate for the stronger model was above the experts' in all 15 pairs, by up to +0.185, on the same items.
 - When experts preferred the stronger model, GPT-4 agreed 82% of the time; when they preferred the weaker one, 22%. The judge's error depends on the arm.
-- In a known-answer check that resamples the real verdicts, with 200 human labels per pair, PPI++ kept 93–96% coverage. The judge alone covered the truth in at most 0.5% of replications in 13 of 15 pairs, and at most 44% in the other two.
-- The real judge correlates with humans far less than the simulated judges assumed (0.14–0.56 against 0.69), so PPI++ saved only 2–28% of labels.
+- In a known-answer check that resamples the real verdicts, with 200 human labels per pair, PPI++ kept 93-96% coverage. The judge alone covered the truth in at most 0.5% of replications in 13 of 15 pairs, and at most 44% in the other two.
+- The real judge correlates with humans far less than the simulated judges assumed (0.14 to 0.56 against 0.69), so PPI++ saved only 2-28% of labels.
 
 Write-up, with the decision rule: [A real LLM judge favours the winner: auditing GPT-4 against expert humans](https://github.com/wavde/wavde/blob/main/writing/real-judge-audit-mt-bench.md).
 

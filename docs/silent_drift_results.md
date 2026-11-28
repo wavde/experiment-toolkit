@@ -56,8 +56,8 @@ Closed form for one check on a fully changed week: the judge's pass rate on cont
 
 | Scenario | True effect | Score monitor, control arm: alarm rate | Score monitor, control arm: median days after change | Score monitor, both arms: alarm rate | Score monitor, both arms: median days after change | Agreement monitor, both arms: alarm rate | Agreement monitor, both arms: median days after change |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| No change | +0.00 | 0.022 | — | 0.022 | — | 0.031 | — |
-| No change | +0.03 | 0.021 | — | 0.026 | — | 0.028 | — |
+| No change | +0.00 | 0.022 | - | 0.022 | - | 0.031 | - |
+| No change | +0.03 | 0.021 | - | 0.026 | - | 0.028 | - |
 | Judge drifts on both arms (step) | +0.00 | 0.871 | 6 | 0.968 | 6 | 0.144 | 8 |
 | Judge drifts on both arms (step) | +0.03 | 0.886 | 6 | 0.963 | 6 | 0.131 | 8 |
 | Judge drifts on treatment only (step) | +0.00 | 0.021 | 5 | 0.847 | 6 | 0.089 | 7 |

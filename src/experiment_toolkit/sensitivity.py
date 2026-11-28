@@ -17,7 +17,7 @@ Two independent techniques are provided:
    hidden bias of size ``gamma`` (the odds ratio by which a hidden
    confounder could shift the treatment-assignment probability inside a
    pair). ``rosenbaum_gamma_threshold`` returns the smallest gamma at
-   which the upper-bound p-value crosses a significance level — the
+   which the upper-bound p-value crosses a significance level. That is the
    "break point" reported in applied memos.
 
 Both helpers return plain Python / numpy objects; no pandas dependency.
@@ -75,7 +75,7 @@ def e_value(
           as-is; otherwise it is converted to a risk ratio via
           ``RR = OR / ((1 - p0) + p0 * OR)`` and you **must** supply ``p0``,
           the baseline outcome risk in the unexposed group. There is no
-          publication-grade default for ``p0`` — it is outcome-specific.
+          publication-grade default for ``p0``; it is outcome-specific.
         - ``"smd"``: a standardised mean difference (Cohen's d), which may be
           negative (a protective effect). Converted to an approximate risk
           ratio via ``RR = exp(0.91 * d)`` (VanderWeele & Ding 2017).
