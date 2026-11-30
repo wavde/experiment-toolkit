@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README examples now run as written. The quick start and the bandit example
   used variables they never defined (`y`, `arms`); both now build their own
   data. The CLI example output is corrected to 39,245 (it said 39,244).
+- The hero chart (`docs/hero.png`) now plots the exact pre-fix mSPRT formula
+  from commit fde65dc^ instead of an approximation, computes the shipped curve
+  with `msprt_pvalue`, and no longer clips the pre-fix curve at 25%.
 
 ### Changed
 - Every public function and class is importable from `experiment_toolkit`.
