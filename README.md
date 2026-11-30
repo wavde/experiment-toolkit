@@ -200,7 +200,7 @@ Two biases are at work, and they need different fixes:
 What the simulation shows about the fixes:
 
 - **Splitting the log after the fact doesn't work.** The bandit allocated traffic using both halves, so the held-out half is biased (here downward) and the variant it picks is worse.
-- **Data the bandit never learned from does.** A 20% evaluation slice that the bandit serves but never updates on, and a 50k-per-arm confirmation A/B, are both unbiased with 94-96% coverage. The slice barely hurts the pick, but its SE is 2.3-2.8× the confirmation test's at a similar impression count, because most of its traffic went to variants that lost.
+- **Data the bandit never learned from does.** A 20% evaluation slice that the bandit serves but never updates on, and a 50k-per-arm confirmation A/B, are both unbiased with 94-96% coverage. The slice barely hurts the pick, but its SE is 2.3-2.9× the confirmation test's at a similar impression count, because most of its traffic went to variants that lost.
 
 Decision rule: let the bandit choose, but quote the lift only from impressions it didn't learn from. Run a short confirmation A/B when the number feeds a ship or forecast decision. If no extra time is available, reserve an evaluation slice from day one and log propensities with a floor, and treat it as a check on direction and rough size. Never report the leader's raw lift, and don't treat IPS on the same log as a fix for the winner's curse.
 
