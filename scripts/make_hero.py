@@ -3,7 +3,7 @@
 Two panels that tell the package's story:
   (1) Sample size vs MDE: the classic power-calc curve every DS needs.
   (2) mSPRT Type-I error under H0 over peeks: the always-valid story,
-      with the buggy variant overlaid to show why the fix mattered.
+      with the pre-fix formula (commit fde65dc^) overlaid to show why the fix mattered.
 
 Run:  python scripts/make_hero.py
 """
@@ -15,7 +15,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from experiment_toolkit import sample_size_for_mde
+from experiment_toolkit import msprt_pvalue, sample_size_for_mde
 
 RNG = np.random.default_rng(7)
 OUT = Path(__file__).resolve().parents[1] / "docs" / "hero.png"
@@ -38,39 +38,60 @@ def sample_size_curve(ax: plt.Axes) -> None:
     ax.grid(True, alpha=0.3, which="both")
 
 
+def msprt_pvalue_prefix(
+    delta_hat: float,
+    sigma: float,
+    n_per_arm: int,
+    tau: float,
+) -> float:
+    """msprt_pvalue before the fix, verbatim from
+    `git show fde65dc^:src/experiment_toolkit/sequential.py` (fixed in fde65dc).
+    The exponent is delta_hat^2 / V instead of delta_hat^2 / (2V)."""
+    sigma2 = sigma**2
+    prior_scale = n_per_arm * tau**2 / 2
+    shrinkage = prior_scale / (sigma2 + prior_scale)
+
+    log_lambda = (
+        0.5 * np.log(sigma2 / (sigma2 + prior_scale))
+        + (n_per_arm * delta_hat**2) / (2 * sigma2) * shrinkage
+    )
+    # p = min(1, 1 / Lambda) => -log(p) = min(0, log(Lambda))
+    p = float(min(1.0, np.exp(-log_lambda)))
+    return p
+
+
 def msprt_type1(ax: plt.Axes) -> None:
     n_max = 2000
-    tau2 = 1.0
+    tau = 1.0
     alpha = 0.05
     ns = np.arange(1, n_max + 1)
     trials = 500
 
-    def simulate(use_bug: bool) -> np.ndarray:
-        cum_reject = np.zeros(n_max)
-        for _ in range(trials):
-            x = RNG.normal(size=n_max)
-            y = RNG.normal(size=n_max)
-            diff = np.cumsum(x) / ns - np.cumsum(y) / ns
-            V = (1.0 if use_bug else 2.0) / ns
-            logbf = 0.5 * np.log(V / (V + tau2)) + 0.5 * (diff**2) * (tau2 / (V + tau2)) / V
-            pval = np.minimum(1.0, 1.0 / np.exp(logbf))
-            running_min = np.minimum.accumulate(pval)
-            cum_reject += (running_min < alpha).astype(float)
-        return cum_reject / trials
+    def simulate(pvalue) -> np.ndarray:
+        """Share of null trajectories rejected at or before each n, peeking at every n."""
+        first_reject = np.full(trials, n_max + 1)
+        for i in range(trials):
+            diff = np.cumsum(RNG.normal(size=n_max)) / ns - np.cumsum(RNG.normal(size=n_max)) / ns
+            for n in ns:
+                if pvalue(float(diff[n - 1]), 1.0, int(n), tau) < alpha:
+                    first_reject[i] = n
+                    break
+        return (first_reject[None, :] <= ns[:, None]).mean(axis=1)
 
-    buggy = simulate(True)
-    fixed = simulate(False)
+    buggy = simulate(msprt_pvalue_prefix)
+    fixed = simulate(msprt_pvalue)
 
-    ax.plot(ns, buggy * 100, lw=2, color="#d62728", label="Buggy variant (pre-fix)")
-    ax.plot(ns, fixed * 100, lw=2, color="#2ca02c", label="Shipped formula")
-    ax.axhline(5, color="black", ls="--", lw=1, alpha=0.6, label="α = 5%")
+    ax.plot(ns, buggy * 100, lw=2, color="#d62728",
+            label=f"Pre-fix formula: {buggy[-1]:.1%} by n={n_max:,}")
+    ax.plot(ns, fixed * 100, lw=2, color="#2ca02c",
+            label=f"Shipped msprt_pvalue: {fixed[-1]:.1%} by n={n_max:,}")
+    ax.axhline(alpha * 100, color="black", ls="--", lw=1, alpha=0.6, label=f"α = {alpha:.0%}")
     ax.set_xlabel("Sample size per arm (peeks)")
     ax.set_ylabel("Cumulative Type-I error (%)")
-    ax.set_title("mSPRT always-valid control\nType-I under H0 across all peeks")
+    ax.set_title(f"mSPRT always-valid control\nType-I under H0, peeking at every n ({trials} runs)")
     ax.legend(loc="center right", fontsize=9)
     ax.grid(True, alpha=0.3)
-    ax.set_ylim(0, 25)
-
+    ax.set_ylim(0, max(buggy.max(), fixed.max(), alpha) * 100 * 1.15)
 
 def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)

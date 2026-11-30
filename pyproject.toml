@@ -1,12 +1,12 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-fancy-pypi-readme>=22.5"]
 build-backend = "hatchling.build"
 
 [project]
 name = "experiment-toolkit"
-version = "0.3.0"
+version = "0.3.1"
 description = "Small, well-tested utilities for online controlled experiments: sample size, CUPED, sequential testing, delta-method variance."
-readme = "README.md"
+dynamic = ["readme"]
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 authors = [{ name = "Tejas Wavde" }]
@@ -39,6 +39,18 @@ experiment-toolkit = "experiment_toolkit.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/experiment_toolkit"]
+
+# PyPI shows the README, where relative links (docs/*.md, LICENSE) would 404, so point
+# them at GitHub.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://)([^)\s]+)\)'
+replacement = '](https://github.com/wavde/experiment-toolkit/blob/main/\1)'
 
 [tool.ruff]
 line-length = 100

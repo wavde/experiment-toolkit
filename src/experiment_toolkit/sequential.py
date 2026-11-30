@@ -9,11 +9,11 @@ The mSPRT mixes SPRTs over a prior on the effect size, yielding a test
 statistic whose 1/statistic gives a p-value valid at any stopping time.
 
 For a two-sample z-test with per-arm sample size n, difference of means
-delta_hat, pooled variance sigma^2, and a normal mixing prior N(0, tau^2):
+delta_hat, pooled variance sigma^2, and a normal mixing prior N(0, tau^2),
+let V = 2*sigma^2/n be the variance of delta_hat under the null. Then
 
-    Lambda = sqrt( sigma^2 / (sigma^2 + n*tau^2/2) ) *
-             exp( n * delta_hat^2 / (2*sigma^2) *
-                  (n*tau^2/2) / (sigma^2 + n*tau^2/2) )
+    Lambda = sqrt( V / (V + tau^2) ) *
+             exp( delta_hat^2 / (2*V) * tau^2 / (V + tau^2) )
 
 and the always-valid p-value is min(1, 1/Lambda).
 

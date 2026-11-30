@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-11-29
+
+### Fixed
+- README examples now run as written. The quick start and the bandit example
+  used variables they never defined (`y`, `arms`); both now build their own
+  data. The CLI example output is corrected to 39,245 (it said 39,244).
+- The hero chart (`docs/hero.png`) now plots the exact pre-fix mSPRT formula
+  from commit fde65dc^ instead of an approximation, computes the shipped curve
+  with `msprt_pvalue`, and no longer clips the pre-fix curve at 25%.
+
+### Changed
+- Every public function and class is importable from `experiment_toolkit`.
+  `bandit_eval`, `judge_audit`, `judge_drift` and `ppi_covariates` were only
+  reachable through their modules; their names are now re-exported and listed
+  in `__all__`, like the other modules. Four modules define a result type
+  named `Readout`; the root `Readout` is still `offline_eval.Readout`, and the
+  others stay in their modules. `judge_audit` still imports `pyarrow` only
+  when `load_mt_bench` is called, so the base install is unchanged.
+
+### Added
+- `tests/test_readme.py` runs every Python block in the README and checks the
+  CLI examples print what the README says.
+- `tests/test_consistency.py` checks the README module table against the
+  package, module-count claims, exports, that every results page is linked,
+  version consistency, relative links, and that tracked text has no em or en
+  dashes.
+
 ## [0.3.0] - 2026-11-27
 
 ### Added

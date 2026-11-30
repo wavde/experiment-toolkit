@@ -30,7 +30,7 @@ Intended audience: analysts, data scientists, and experimentation platform engin
 | `bandit_eval` | Lift of a creative a bandit picked from many generated variants: winner's curse, time confounding, and off-policy (IPS / SNIPS / DR) estimates from logged propensities |
 | `judge_audit` | Real-data audit of an LLM judge against expert humans (MT-Bench): win-rate bias, error that depends on which model humans preferred, and PPI++ checked against a known answer |
 
-The public API is typed (the package ships a `py.typed` marker) and unit-tested, and the key methods cite their source in the module docstrings.
+The public API is typed (the package ships a `py.typed` marker) and unit-tested, and the key methods cite their source in the module docstrings. Every public function and class can be imported from `experiment_toolkit` directly, for example `from experiment_toolkit import ope_lift, SilentDrift`. The result type `Readout` is defined separately in `offline_eval`, `bandit_eval`, `judge_audit` and `judge_drift`; the root `Readout` is the `offline_eval` one, so import the others from their module (`experiment_toolkit.bandit_eval.Readout`).
 
 ## Install
 
@@ -47,14 +47,18 @@ pip install git+https://github.com/wavde/experiment-toolkit.git
 ## Quick start
 
 ```python
+import numpy as np
 from experiment_toolkit import sample_size_for_mde, apply_cuped, msprt_pvalue
 
 # Per-arm sample size to detect a 2% lift at sd = 1.0
 n = sample_size_for_mde(mde=0.02, std_dev=1.0, alpha=0.05, power=0.80)
-# ~39,000 per arm
+# 39,245 per arm
 
 # CUPED adjustment with a pre-experiment covariate
-y_adj = apply_cuped(y, pre_period_y)
+rng = np.random.default_rng(0)
+pre_period_y = rng.normal(size=10_000)
+y = 0.7 * pre_period_y + rng.normal(size=10_000)
+y_adj = apply_cuped(y, pre_period_y)  # same mean as y, about two thirds of the variance
 
 # Always-valid p-value, safe to peek
 p = msprt_pvalue(delta_hat=0.015, sigma=1.0, n_per_arm=5000, tau=0.05)
@@ -66,7 +70,7 @@ The CLI exposes `sample-size` and `mde`. The other modules are library-only.
 
 ```bash
 experiment-toolkit sample-size --mde 0.02 --sd 1.0
-# Required per-arm sample size: 39,244
+# Required per-arm sample size: 39,245
 
 experiment-toolkit mde --n 10000 --sd 1.0
 # Detectable effect (MDE): 0.0396
@@ -196,16 +200,22 @@ Two biases are at work, and they need different fixes:
 What the simulation shows about the fixes:
 
 - **Splitting the log after the fact doesn't work.** The bandit allocated traffic using both halves, so the held-out half is biased (here downward) and the variant it picks is worse.
-- **Data the bandit never learned from does.** A 20% evaluation slice that the bandit serves but never updates on, and a 50k-per-arm confirmation A/B, are both unbiased with 94-96% coverage. The slice barely hurts the pick, but its SE is 2.3-2.8× the confirmation test's at a similar impression count, because most of its traffic went to variants that lost.
+- **Data the bandit never learned from does.** A 20% evaluation slice that the bandit serves but never updates on, and a 50k-per-arm confirmation A/B, are both unbiased with 94-96% coverage. The slice barely hurts the pick, but its SE is 2.3-2.9× the confirmation test's at a similar impression count, because most of its traffic went to variants that lost.
 
 Decision rule: let the bandit choose, but quote the lift only from impressions it didn't learn from. Run a short confirmation A/B when the number feeds a ship or forecast decision. If no extra time is available, reserve an evaluation slice from day one and log propensities with a floor, and treat it as a check on direction and rough size. Never report the leader's raw lift, and don't treat IPS on the same log as a fix for the winner's curse.
 
 ```python
-from experiment_toolkit.bandit_eval import ope_lift
+import numpy as np
+from experiment_toolkit import ope_lift, simulate_bandit_log
 
-# One row per impression: arm shown (0 = control), click, logged probability of that arm.
-# Rows from the evaluation slice only, for the leader chosen on the other rows.
-res = ope_lift(arms[slice_], clicks[slice_], propensity[slice_], target=leader, control=0)
+# A logged bandit test: 20 variants with no true lift, and 20% of traffic in an evaluation
+# slice whose outcomes the bandit never learns from. One row per impression: arm shown
+# (0 = control), click, and the logged probability of that arm.
+log = simulate_bandit_log(lifts=[0.0] * 20, p0=0.02, n_per_batch=5_000, n_batches=20,
+                          rng=np.random.default_rng(0), eval_share=0.2)
+leader = log.leader()  # chosen on the rows the bandit learned from
+s = log.eval_slice     # quote the lift from the evaluation slice only
+res = ope_lift(log.arms[s], log.rewards[s], log.propensities[s], target=leader, control=0)
 res.estimate, res.ci()
 ```
 
